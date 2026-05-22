@@ -1,0 +1,2770 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MWANGOLÉ - A sua barraca digital | Rede Social de Comércio de Angola</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #FF6B00;
+            --primary-dark: #E55A00;
+            --primary-light: #FF8533;
+            --secondary: #FFD600;
+            --accent: #FF3B00;
+            --dark: #1A1A2E;
+            --dark-soft: #16213E;
+            --gray: #6C6C7A;
+            --light-gray: #E8E8F0;
+            --white: #FFFFFF;
+            --success: #00C853;
+            --warning: #FFC107;
+            --danger: #F44336;
+            --gradient: linear-gradient(135deg, #FF6B00 0%, #FF3B00 100%);
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.12);
+            --radius: 24px;
+            --radius-sm: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background: #f0f0f0;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: var(--white);
+            padding: 12px 0;
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-img { height: 45px; width: auto; }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .search-bar {
+            background: var(--light-gray);
+            border-radius: 40px;
+            padding: 9px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 320px;
+            transition: all 0.3s;
+        }
+
+        .search-bar:focus-within {
+            background: #fff;
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .search-bar i { color: var(--gray); }
+
+        .search-bar input {
+            border: none;
+            background: none;
+            outline: none;
+            flex: 1;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .nav-icons { display: flex; gap: 6px; align-items: center; }
+
+        .nav-icon-btn {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+            position: relative;
+            border: none;
+            background: none;
+            color: var(--dark);
+            font-size: 20px;
+        }
+
+        .nav-icon-btn:hover { background: var(--light-gray); }
+
+        .badge-dot {
+            position: absolute;
+            top: 6px; right: 6px;
+            width: 9px; height: 9px;
+            background: var(--danger);
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .avatar-icon {
+            width: 38px; height: 38px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* ===== LAYOUT PRINCIPAL ===== */
+        .main-layout {
+            display: flex;
+            max-width: 1280px;
+            margin: 80px auto 0;
+            padding: 20px 24px;
+            gap: 24px;
+        }
+
+        /* ===== SIDEBAR ESQUERDA ===== */
+        .sidebar-left {
+            width: 240px;
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+        }
+
+        .sidebar-card {
+            background: white;
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 16px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 2px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--dark);
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+        }
+
+        .menu-item:hover { background: var(--light-gray); }
+
+        .menu-item.active {
+            background: rgba(255,107,0,0.1);
+            color: var(--primary);
+        }
+
+        .menu-item i { font-size: 18px; width: 22px; flex-shrink: 0; }
+
+        .menu-divider {
+            height: 1px;
+            background: var(--light-gray);
+            margin: 8px 0;
+        }
+
+        /* Badge fiscal no menu */
+        .menu-fiscal-badge {
+            background: rgba(0,200,83,0.12);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            margin-top: 8px;
+        }
+
+        .fiscal-badge-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--success);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .fiscal-badge-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            font-size: 12px;
+            color: var(--dark);
+        }
+
+        .fiscal-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            flex-shrink: 0;
+        }
+
+        /* ===== FEED CENTRAL ===== */
+        .feed-central { flex: 1; max-width: 600px; }
+
+        .feed-central.hide { display: none; }
+
+        /* ===== CRIAR PUBLICAÇÃO ===== */
+        .create-post {
+            background: white;
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .create-post-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .create-post-avatar {
+            width: 44px; height: 44px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .create-post-input {
+            flex: 1;
+            background: var(--light-gray);
+            border: none;
+            padding: 11px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--gray);
+            transition: background 0.2s;
+        }
+
+        .create-post-input:hover { background: #dcdce8; }
+
+        .create-post-actions {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .action-btn:hover { background: var(--light-gray); }
+
+        /* ===== CARD DE PUBLICAÇÃO ===== */
+        .post-card {
+            background: white;
+            border-radius: var(--radius-sm);
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: box-shadow 0.3s;
+        }
+
+        .post-card:hover { box-shadow: var(--shadow-hover); }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+        }
+
+        .post-user { display: flex; align-items: center; gap: 12px; }
+
+        .post-avatar {
+            width: 44px; height: 44px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .post-info h4 { font-size: 14px; margin-bottom: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+        .post-info .location { font-size: 11px; color: var(--gray); }
+
+        .formalized-badge {
+            background: var(--success);
+            color: white;
+            padding: 2px 7px;
+            border-radius: 10px;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .post-menu { cursor: pointer; color: var(--gray); padding: 4px; }
+
+        .post-image {
+            width: 100%;
+            height: 340px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .post-price {
+            position: absolute;
+            bottom: 12px; right: 12px;
+            background: var(--gradient);
+            padding: 7px 16px;
+            border-radius: 30px;
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .post-category-tag {
+            position: absolute;
+            top: 12px; left: 12px;
+            background: rgba(0,0,0,0.55);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+        }
+
+        .post-description {
+            padding: 12px 16px;
+            font-size: 13px;
+            color: var(--gray);
+            border-bottom: 1px solid var(--light-gray);
+            line-height: 1.5;
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-around;
+            padding: 4px 16px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .post-action {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            transition: all 0.2s;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .post-action:hover { background: var(--light-gray); color: var(--primary); }
+
+        .post-action.liked { color: #e0245e; }
+
+        .post-action i { font-size: 18px; }
+
+        .post-action.buy-btn {
+            background: var(--gradient);
+            color: white;
+            border-radius: 20px;
+            padding: 8px 18px;
+        }
+
+        .post-action.buy-btn:hover { opacity: 0.9; background: var(--gradient); color: white; }
+
+        .post-stats {
+            padding: 10px 16px;
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .post-comments {
+            padding: 12px 16px;
+            border-top: 1px solid var(--light-gray);
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .comment-input {
+            flex: 1;
+            background: var(--light-gray);
+            border: none;
+            padding: 9px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            outline: none;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+
+        .comment-input:focus { background: #dcdce8; }
+
+        .comment-send-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* ===== SIDEBAR DIREITA ===== */
+        .sidebar-right {
+            width: 300px;
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+        }
+
+        .story-section {
+            background: white;
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .story-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            border-radius: 8px;
+            padding: 4px;
+            transition: background 0.2s;
+        }
+
+        .story-item:hover { background: var(--light-gray); }
+
+        .story-avatar {
+            width: 46px; height: 46px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            border: 2px solid var(--primary);
+            flex-shrink: 0;
+        }
+
+        .story-avatar.add-story {
+            background: var(--light-gray);
+            border: 2px dashed var(--primary);
+            color: var(--primary);
+        }
+
+        .suggestions {
+            background: white;
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--dark);
+        }
+
+        .suggestion-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .suggestion-info { display: flex; align-items: center; gap: 10px; }
+
+        .suggestion-avatar {
+            width: 38px; height: 38px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700;
+            font-size: 12px;
+            color: var(--dark);
+        }
+
+        .follow-btn {
+            background: none;
+            border: 1.5px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .follow-btn:hover, .follow-btn.following {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Preços ao vivo */
+        .price-widget {
+            background: white;
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--light-gray);
+            font-size: 13px;
+        }
+
+        .price-row:last-child { border-bottom: none; }
+
+        .price-change-up { color: var(--success); font-weight: 600; font-size: 11px; }
+        .price-change-down { color: var(--danger); font-weight: 600; font-size: 11px; }
+
+        /* ===== SECÇÕES DE PERFIL ===== */
+        .profile-section {
+            flex: 1;
+            max-width: 600px;
+            display: none;
+        }
+
+        .profile-section.active { display: block; }
+
+        .profile-header {
+            background: white;
+            border-radius: var(--radius-sm);
+            margin-bottom: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-cover {
+            height: 120px;
+            background: var(--gradient);
+            position: relative;
+        }
+
+        .profile-cover-edit {
+            position: absolute;
+            top: 12px; right: 12px;
+            background: rgba(0,0,0,0.4);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .profile-avatar-wrap {
+            position: absolute;
+            bottom: -40px; left: 20px;
+            width: 84px; height: 84px;
+            background: var(--gradient);
+            border-radius: 50%;
+            border: 4px solid white;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .profile-info {
+            padding: 48px 20px 18px 20px;
+        }
+
+        .profile-info h2 { font-size: 20px; margin-bottom: 4px; }
+
+        .profile-info .location { color: var(--gray); font-size: 13px; margin-bottom: 10px; }
+
+        .profile-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+
+        .profile-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge-nif { background: rgba(0,200,83,0.12); color: var(--success); }
+        .badge-inss { background: rgba(0,100,255,0.1); color: #0064FF; }
+        .badge-verified { background: rgba(255,107,0,0.1); color: var(--primary); }
+
+        .profile-stats { display: flex; gap: 28px; padding-top: 14px; border-top: 1px solid var(--light-gray); }
+
+        .profile-stats div { text-align: center; }
+
+        .profile-stats .number { font-size: 20px; font-weight: 800; color: var(--primary); }
+        .profile-stats .label { font-size: 11px; color: var(--gray); }
+
+        .profile-section-card {
+            background: white;
+            border-radius: var(--radius-sm);
+            padding: 18px;
+            box-shadow: var(--shadow);
+            margin-bottom: 16px;
+        }
+
+        .profile-section-card h3 { font-size: 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .product-item {
+            background: var(--light-gray);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .product-item:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+
+        .product-image {
+            height: 110px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-info { padding: 10px; }
+
+        .product-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+        .product-price { font-size: 12px; color: var(--primary); font-weight: 700; }
+
+        /* ===== PAINEL FISCAL ===== */
+        .fiscal-panel {
+            background: white;
+            border-radius: var(--radius-sm);
+            padding: 18px;
+            box-shadow: var(--shadow);
+            margin-bottom: 16px;
+        }
+
+        .fiscal-panel h3 { font-size: 15px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+
+        .split-visual {
+            background: var(--light-gray);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .split-title { font-size: 12px; color: var(--gray); margin-bottom: 10px; font-weight: 600; }
+
+        .split-bar {
+            height: 10px;
+            border-radius: 10px;
+            background: #e0e0e0;
+            overflow: hidden;
+            margin-bottom: 10px;
+            display: flex;
+        }
+
+        .split-bar-vendor { background: var(--primary); }
+        .split-bar-comm { background: var(--secondary); }
+        .split-bar-tax { background: var(--success); }
+
+        .split-legend { display: flex; flex-direction: column; gap: 6px; }
+
+        .split-legend-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .split-legend-left { display: flex; align-items: center; gap: 6px; }
+
+        .legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+        .fiscal-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .fiscal-stat {
+            background: var(--light-gray);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .fiscal-stat .fs-num { font-size: 18px; font-weight: 800; color: var(--primary); }
+        .fiscal-stat .fs-label { font-size: 11px; color: var(--gray); }
+
+        /* ===== EXPLORAR ===== */
+        .explore-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .explore-cat {
+            background: white;
+            border-radius: 12px;
+            padding: 16px 12px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all 0.2s;
+        }
+
+        .explore-cat:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+
+        .explore-cat-icon { font-size: 28px; margin-bottom: 6px; }
+        .explore-cat-name { font-size: 12px; font-weight: 600; color: var(--dark); }
+        .explore-cat-count { font-size: 11px; color: var(--gray); }
+
+        /* ===== ESTATÍSTICAS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: var(--light-gray);
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number { font-size: 24px; font-weight: 800; color: var(--primary); }
+        .stat-label { font-size: 11px; color: var(--gray); margin-top: 2px; }
+
+        /* ===== CLIENTES ===== */
+        .clients-list { display: flex; flex-direction: column; gap: 10px; }
+
+        .client-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--light-gray);
+            border-radius: 12px;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+
+        .client-item:hover { background: #dcdce8; }
+
+        .client-avatar {
+            width: 44px; height: 44px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        /* ===== MODAIS ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(6px);
+            z-index: 1001;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-container {
+            background: var(--white);
+            border-radius: var(--radius);
+            max-width: 500px;
+            width: 92%;
+            max-height: 92vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.94) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 18px; right: 18px;
+            background: var(--light-gray);
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            color: var(--gray);
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s;
+            z-index: 10;
+        }
+
+        .modal-close:hover { background: var(--danger); color: white; }
+
+        .modal-tabs {
+            display: flex;
+            border-bottom: 2px solid var(--light-gray);
+            padding: 0 24px;
+        }
+
+        .modal-tab {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 16px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--gray);
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .modal-tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .modal-panel { padding: 28px 24px; display: none; }
+        .modal-panel.active { display: block; }
+
+        .modal-logo {
+            text-align: center;
+            padding: 28px 24px 0;
+        }
+
+        .modal-logo-title {
+            font-size: 22px;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .modal-logo-sub { font-size: 13px; color: var(--gray); margin-top: 4px; }
+
+        .modal-subtitle { color: var(--gray); margin-bottom: 22px; font-size: 14px; }
+
+        .input-group { margin-bottom: 14px; position: relative; }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gray);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--light-gray);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+            color: var(--dark);
+        }
+
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+        .user-type-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .user-type-btn {
+            padding: 14px;
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+            background: none;
+            font-family: inherit;
+        }
+
+        .user-type-btn .utype-icon { font-size: 24px; margin-bottom: 4px; }
+        .user-type-btn .utype-label { font-size: 13px; font-weight: 600; color: var(--dark); display: block; }
+        .user-type-btn .utype-desc { font-size: 11px; color: var(--gray); display: block; }
+
+        .user-type-btn.selected {
+            border-color: var(--primary);
+            background: rgba(255,107,0,0.06);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .forgot-link { color: var(--primary); text-decoration: none; font-size: 13px; }
+
+        .checkbox-label { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+
+        .btn-primary {
+            background: var(--gradient);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+            font-family: inherit;
+            font-size: 15px;
+        }
+
+        .btn-primary:hover { opacity: 0.92; }
+        .btn-primary:active { transform: scale(0.98); }
+        .btn-full { width: 100%; }
+
+        .demo-hint {
+            background: rgba(255,107,0,0.06);
+            border: 1px solid rgba(255,107,0,0.2);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 12px;
+            color: var(--gray);
+            margin-bottom: 18px;
+        }
+
+        .demo-hint strong { color: var(--primary); }
+
+        /* ===== MODAL CHAT ===== */
+        .chat-container { padding: 0; }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .chat-avatar {
+            width: 42px; height: 42px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 700; font-size: 14px;
+        }
+
+        .chat-messages {
+            padding: 16px 18px;
+            min-height: 280px;
+            max-height: 360px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .msg {
+            max-width: 78%;
+            padding: 10px 14px;
+            border-radius: 16px;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .msg-received {
+            background: var(--light-gray);
+            color: var(--dark);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .msg-sent {
+            background: var(--gradient);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .msg-time { font-size: 10px; opacity: 0.6; margin-top: 4px; }
+
+        .chat-input-area {
+            display: flex;
+            gap: 10px;
+            padding: 14px 18px;
+            border-top: 1px solid var(--light-gray);
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: var(--light-gray);
+            border: none;
+            padding: 10px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .chat-send-btn {
+            width: 38px; height: 38px;
+            background: var(--gradient);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        /* ===== MODAL ENCOMENDA ===== */
+        .order-header {
+            padding: 22px 22px 0;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .order-product-img {
+            width: 72px; height: 72px;
+            background: var(--light-gray);
+            border-radius: 12px;
+            background-size: cover;
+            background-position: center;
+            flex-shrink: 0;
+        }
+
+        .order-body { padding: 0 22px 22px; }
+
+        .delivery-options { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+
+        .delivery-opt {
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            padding: 12px 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .delivery-opt:hover { border-color: var(--primary); }
+        .delivery-opt.selected { border-color: var(--primary); background: rgba(255,107,0,0.05); }
+
+        .delivery-opt-left { display: flex; align-items: center; gap: 10px; }
+        .delivery-opt-icon { font-size: 22px; }
+        .delivery-opt-name { font-size: 14px; font-weight: 600; }
+        .delivery-opt-desc { font-size: 12px; color: var(--gray); }
+        .delivery-opt-price { font-size: 14px; font-weight: 700; color: var(--primary); }
+
+        /* Leilão de motoqueiros */
+        .moto-auction {
+            background: var(--light-gray);
+            border-radius: 12px;
+            padding: 14px;
+            margin: 14px 0;
+        }
+
+        .moto-auction-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .moto-bid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 10px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .moto-bid:hover { background: #fff7f0; }
+        .moto-bid.winner { border: 2px solid var(--success); }
+
+        .moto-bid-left { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+        .moto-bid-price { font-size: 14px; font-weight: 700; color: var(--primary); }
+
+        .moto-rating {
+            font-size: 11px;
+            color: var(--gray);
+        }
+
+        .order-summary {
+            border-top: 1px solid var(--light-gray);
+            padding-top: 14px;
+            margin-top: 14px;
+        }
+
+        .order-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: var(--gray);
+        }
+
+        .order-row.total {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 15px;
+            padding-top: 8px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 8px;
+            margin: 14px 0;
+        }
+
+        .pay-method {
+            flex: 1;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .pay-method:hover { border-color: var(--primary); }
+        .pay-method.selected { border-color: var(--primary); background: rgba(255,107,0,0.05); color: var(--primary); }
+
+        /* ===== MODAL PUBLICAÇÃO ===== */
+        .post-modal-body { padding: 22px 22px 26px; }
+
+        .post-modal-body h3 { font-size: 18px; margin-bottom: 18px; }
+
+        /* ===== MODAL DEFINIÇÕES ===== */
+        .settings-section {
+            padding: 22px;
+        }
+
+        .settings-section h3 { font-size: 17px; margin-bottom: 18px; }
+
+        .settings-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .settings-item-left { display: flex; align-items: center; gap: 12px; }
+        .settings-item-left i { font-size: 20px; color: var(--primary); width: 24px; }
+        .settings-item-name { font-size: 14px; font-weight: 500; }
+        .settings-item-desc { font-size: 12px; color: var(--gray); }
+
+        .toggle {
+            width: 44px; height: 24px;
+            background: var(--light-gray);
+            border-radius: 12px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+            border: none;
+            flex-shrink: 0;
+        }
+
+        .toggle.on { background: var(--primary); }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            width: 18px; height: 18px;
+            background: white;
+            border-radius: 50%;
+            top: 3px; left: 3px;
+            transition: transform 0.3s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .toggle.on::after { transform: translateX(20px); }
+
+        /* ===== NOTIFICAÇÃO TOAST ===== */
+        @keyframes slideInRight {
+            from { transform: translateX(110%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOutRight {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(110%); opacity: 0; }
+        }
+
+        .notification-toast {
+            position: fixed;
+            bottom: 28px; right: 28px;
+            background: var(--dark);
+            color: white;
+            padding: 14px 20px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1002;
+            animation: slideInRight 0.35s ease;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+            font-size: 13px;
+            max-width: 340px;
+        }
+
+        .toast-icon { font-size: 18px; flex-shrink: 0; }
+
+        /* ===== BOTTOM NAV (MOBILE) ===== */
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: white;
+            padding: 8px 0 12px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+            z-index: 999;
+        }
+
+        .bottom-nav-items {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 10px;
+            transition: all 0.2s;
+            border: none;
+            background: none;
+            color: var(--gray);
+        }
+
+        .bottom-nav-item.active { color: var(--primary); }
+
+        .bottom-nav-item i { font-size: 20px; }
+        .bottom-nav-item span { font-size: 9px; font-weight: 600; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .sidebar-left, .sidebar-right { display: none; }
+            .main-layout { justify-content: center; padding-bottom: 80px; }
+            .search-bar { display: none; }
+            .mobile-menu-btn { display: block; }
+            .bottom-nav { display: block; }
+            .feed-central, .profile-section { max-width: 100%; }
+        }
+
+        @media (max-width: 600px) {
+            .main-layout { padding: 14px 12px; }
+            .explore-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+    <div class="container">
+        <a href="#" class="logo" id="navLogoBtn">
+            <img src="mwangole.png" alt="MWANGOLÉ" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="logo-text" style="display:none;">MWANGOLÉ</span>
+        </a>
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Pesquisar produtos, vendedores ou barracas..." id="globalSearch">
+        </div>
+        <div class="nav-icons">
+            <button class="nav-icon-btn" id="navNotifBtn" title="Notificações">
+                <i class="far fa-bell"></i>
+                <span class="badge-dot"></span>
+            </button>
+            <button class="nav-icon-btn" id="navChatBtn" title="Mensagens">
+                <i class="far fa-comment-dots"></i>
+                <span class="badge-dot"></span>
+            </button>
+            <button class="nav-icon-btn" id="navFiscalBtn" title="Painel Fiscal">
+                <i class="fas fa-shield-alt"></i>
+            </button>
+            <button class="avatar-icon" id="profileBtn" title="O meu perfil">DR</button>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+    </div>
+</nav>
+
+<!-- ===== LAYOUT PRINCIPAL ===== -->
+<div class="main-layout" id="mainLayout">
+
+    <!-- SIDEBAR ESQUERDA -->
+    <div class="sidebar-left">
+        <div class="sidebar-card">
+            <button class="menu-item active" data-section="feed" id="menuInicio">
+                <i class="fas fa-home"></i> <span>Início</span>
+            </button>
+            <button class="menu-item" data-section="barraca" id="menuBarraca">
+                <i class="fas fa-store"></i> <span>Minha Barraca</span>
+            </button>
+            <button class="menu-item" data-section="stats" id="menuStats">
+                <i class="fas fa-chart-line"></i> <span>Estatísticas</span>
+            </button>
+            <button class="menu-item" data-section="clientes" id="menuClientes">
+                <i class="fas fa-users"></i> <span>Clientes</span>
+            </button>
+            <button class="menu-item" data-section="explorar" id="menuExplorar">
+                <i class="fas fa-map-marker-alt"></i> <span>Explorar</span>
+            </button>
+            <div class="menu-divider"></div>
+            <button class="menu-item" data-section="fiscal" id="menuFiscal">
+                <i class="fas fa-file-invoice"></i> <span>Painel Fiscal</span>
+            </button>
+            <button class="menu-item" id="menuDefinicoes">
+                <i class="fas fa-cog"></i> <span>Definições</span>
+            </button>
+        </div>
+
+        <div class="menu-fiscal-badge">
+            <div class="fiscal-badge-title">🛡️ Estado Fiscal</div>
+            <div class="fiscal-badge-row">
+                <span class="fiscal-dot"></span>
+                <span>NIF: 702345678</span>
+            </div>
+            <div class="fiscal-badge-row">
+                <span class="fiscal-dot" style="background:#0064FF;"></span>
+                <span>INSS: Activo</span>
+            </div>
+            <div class="fiscal-badge-row">
+                <span class="fiscal-dot" style="background:var(--primary);"></span>
+                <span>Regime Simplificado</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FEED CENTRAL ===== -->
+    <div class="feed-central" id="feedSection">
+        <div class="create-post">
+            <div class="create-post-header">
+                <div class="create-post-avatar" id="currentUserAvatar">DR</div>
+                <div class="create-post-input" id="openPostModal">
+                    O que vai vender hoje, <span id="currentUserName">Dona Rosa</span>?
+                </div>
+            </div>
+            <div class="create-post-actions">
+                <div class="action-btn" onclick="openPostModalFn()">
+                    <i class="fas fa-camera" style="color:var(--success);"></i> Foto/Vídeo
+                </div>
+                <div class="action-btn" onclick="openPostModalFn()">
+                    <i class="fas fa-tag" style="color:var(--primary);"></i> Produto
+                </div>
+                <div class="action-btn" onclick="openPostModalFn()">
+                    <i class="fas fa-map-marker-alt" style="color:#f44336;"></i> Localização
+                </div>
+            </div>
+        </div>
+        <div id="feedContainer"></div>
+    </div>
+
+    <!-- ===== MINHA BARRACA ===== -->
+    <div class="profile-section" id="barracaSection">
+        <div class="profile-header">
+            <div class="profile-cover">
+                <button class="profile-cover-edit"><i class="fas fa-camera"></i> Editar capa</button>
+                <div class="profile-avatar-wrap" id="barracaAvatar">DR</div>
+            </div>
+            <div class="profile-info">
+                <h2 id="barracaName">Dona Rosa — Barraca Digital</h2>
+                <div class="location"><i class="fas fa-map-marker-alt"></i> <span id="barracaLocation">Mercado do Kikolo, Luanda</span></div>
+                <div class="profile-badges">
+                    <span class="profile-badge badge-nif">✓ NIF: 702345678</span>
+                    <span class="profile-badge badge-inss">✓ INSS Activo</span>
+                    <span class="profile-badge badge-verified">⭐ Vendedora Verificada</span>
+                </div>
+                <div class="profile-stats">
+                    <div><div class="number">2.847</div><div class="label">Clientes</div></div>
+                    <div><div class="number">23</div><div class="label">Produtos</div></div>
+                    <div><div class="number">4.8</div><div class="label">Avaliação</div></div>
+                    <div><div class="number">450k Kz</div><div class="label">Este mês</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-section-card">
+            <h3><i class="fas fa-box" style="color:var(--primary);"></i> Os meus Produtos</h3>
+            <div class="products-grid" id="myProductsGrid"></div>
+        </div>
+    </div>
+
+    <!-- ===== ESTATÍSTICAS ===== -->
+    <div class="profile-section" id="statsSection">
+        <div class="profile-section-card">
+            <h3><i class="fas fa-chart-bar" style="color:var(--primary);"></i> Resumo do Negócio — Maio 2026</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">450.000 Kz</div>
+                    <div class="stat-label">Faturação este mês</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2.847</div>
+                    <div class="stat-label">Total de Clientes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">23</div>
+                    <div class="stat-label">Produtos activos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4.8 ⭐</div>
+                    <div class="stat-label">Avaliação média</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" style="color:var(--success);">13.500 Kz</div>
+                    <div class="stat-label">Reserva INSS acumulada</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" style="color:var(--success);">9.000 Kz</div>
+                    <div class="stat-label">IRT retido (AGT)</div>
+                </div>
+            </div>
+            <h3 style="margin-bottom:14px;"><i class="fas fa-trophy" style="color:var(--secondary);"></i> Produtos Mais Vendidos</h3>
+            <div id="topProductsGrid"></div>
+        </div>
+        <div class="profile-section-card">
+            <h3><i class="fas fa-chart-line" style="color:var(--primary);"></i> Tendência de Vendas</h3>
+            <canvas id="salesChart" height="200"></canvas>
+        </div>
+    </div>
+
+    <!-- ===== CLIENTES ===== -->
+    <div class="profile-section" id="clientesSection">
+        <div class="profile-section-card">
+            <h3><i class="fas fa-users" style="color:var(--primary);"></i> Meus Clientes Fiéis</h3>
+            <div class="clients-list" id="clientsList"></div>
+        </div>
+    </div>
+
+    <!-- ===== EXPLORAR ===== -->
+    <div class="profile-section" id="explorarSection">
+        <div class="profile-section-card">
+            <h3><i class="fas fa-compass" style="color:var(--primary);"></i> Explorar por Categoria</h3>
+            <div class="explore-grid" id="exploreCatsGrid"></div>
+        </div>
+        <div class="profile-section-card">
+            <h3><i class="fas fa-fire" style="color:var(--primary);"></i> Preços ao Vivo em Luanda — Hoje</h3>
+            <div id="livePricesTable"></div>
+        </div>
+        <div class="profile-section-card">
+            <h3><i class="fas fa-map-marker-alt" style="color:var(--primary);"></i> Mercados Próximos</h3>
+            <div id="nearbyMarkets"></div>
+        </div>
+    </div>
+
+    <!-- ===== PAINEL FISCAL ===== -->
+    <div class="profile-section" id="fiscalSection">
+        <div class="fiscal-panel">
+            <h3><i class="fas fa-university" style="color:var(--primary);"></i> Painel Fiscal — AGT & INSS</h3>
+            <div class="split-visual">
+                <div class="split-title">DIVISÃO AUTOMÁTICA POR TRANSACÇÃO (exemplo: 10.000 Kz)</div>
+                <div class="split-bar">
+                    <div class="split-bar-vendor" style="width:97%;"></div>
+                    <div class="split-bar-comm" style="width:2%;"></div>
+                    <div class="split-bar-tax" style="width:1%;"></div>
+                </div>
+                <div class="split-legend">
+                    <div class="split-legend-row">
+                        <div class="split-legend-left">
+                            <span class="legend-dot" style="background:var(--primary);"></span>
+                            <span>Vendedora (Dona Rosa)</span>
+                        </div>
+                        <strong>9.700 Kz (97%)</strong>
+                    </div>
+                    <div class="split-legend-row">
+                        <div class="split-legend-left">
+                            <span class="legend-dot" style="background:var(--secondary);"></span>
+                            <span>Comissão MWANGOLÉ</span>
+                        </div>
+                        <strong>200 Kz (2%)</strong>
+                    </div>
+                    <div class="split-legend-row">
+                        <div class="split-legend-left">
+                            <span class="legend-dot" style="background:var(--success);"></span>
+                            <span>AGT (IRT simplificado)</span>
+                        </div>
+                        <strong>100 Kz (1%)</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="fiscal-stats">
+                <div class="fiscal-stat">
+                    <div class="fs-num">9.000 Kz</div>
+                    <div class="fs-label">IRT pago (mês)</div>
+                </div>
+                <div class="fiscal-stat">
+                    <div class="fs-num">13.500 Kz</div>
+                    <div class="fs-label">INSS acumulado</div>
+                </div>
+                <div class="fiscal-stat">
+                    <div class="fs-num">702345678</div>
+                    <div class="fs-label">Número NIF</div>
+                </div>
+                <div class="fiscal-stat">
+                    <div class="fs-num">Activo</div>
+                    <div class="fs-label">Estado PREI</div>
+                </div>
+            </div>
+        </div>
+        <div class="profile-section-card">
+            <h3><i class="fas fa-history" style="color:var(--primary);"></i> Histórico de Contribuições</h3>
+            <div id="fiscalHistory"></div>
+        </div>
+        <div class="profile-section-card">
+            <h3><i class="fas fa-piggy-bank" style="color:var(--success);"></i> Projecção de Reforma</h3>
+            <div style="background:rgba(0,200,83,0.07);border-radius:12px;padding:16px;">
+                <div style="font-size:13px;color:var(--gray);margin-bottom:8px;">Com base nas suas contribuições actuais de <strong style="color:var(--success);">13.500 Kz/mês</strong> ao INSS:</div>
+                <div style="display:flex;gap:16px;flex-wrap:wrap;">
+                    <div class="fiscal-stat" style="flex:1;min-width:130px;">
+                        <div class="fs-num" style="color:var(--success);">162.000 Kz</div>
+                        <div class="fs-label">Contribuição anual</div>
+                    </div>
+                    <div class="fiscal-stat" style="flex:1;min-width:130px;">
+                        <div class="fs-num" style="color:var(--success);">~85.000 Kz</div>
+                        <div class="fs-label">Reforma estimada/mês</div>
+                    </div>
+                </div>
+                <div style="font-size:12px;color:var(--gray);margin-top:12px;">
+                    <i class="fas fa-info-circle" style="color:var(--primary);"></i>
+                    Cada Kwanza que desconta hoje é o seu salário de amanhã. Reforma activa em 15 anos de contribuição.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIDEBAR DIREITA -->
+    <div class="sidebar-right" id="sidebarRight">
+        <div class="story-section">
+            <div class="section-title">Histórias</div>
+            <div class="story-item" onclick="showNotification('📸','Nova história criada! Veja quem está a ver.')">
+                <div class="story-avatar add-story"><i class="fas fa-plus"></i></div>
+                <div><strong style="font-size:13px;">Criar história</strong><br><small style="color:var(--gray);">Mostre os seus produtos</small></div>
+            </div>
+            <div class="story-item">
+                <div class="story-avatar">MK</div>
+                <div><strong style="font-size:13px;">Mercado Kikolo</strong><br><small style="color:var(--gray);">Há 2h • 1.2k visualizações</small></div>
+            </div>
+            <div class="story-item">
+                <div class="story-avatar">DZ</div>
+                <div><strong style="font-size:13px;">Dona Zungueira</strong><br><small style="color:var(--gray);">Há 5h • 890 visualizações</small></div>
+            </div>
+            <div class="story-item">
+                <div class="story-avatar" style="background:linear-gradient(135deg,#0064FF,#00C853);">PD</div>
+                <div><strong style="font-size:13px;">Peixaria da Dina</strong><br><small style="color:var(--gray);">Há 7h • 654 visualizações</small></div>
+            </div>
+        </div>
+
+        <div class="suggestions">
+            <div class="section-title">Vendedores em Destaque</div>
+            <div class="suggestion-item">
+                <div class="suggestion-info">
+                    <div class="suggestion-avatar">FK</div>
+                    <div><strong style="font-size:13px;">Feira do Kikolo</strong><br><small style="color:var(--gray);">12.345 clientes</small></div>
+                </div>
+                <button class="follow-btn" onclick="toggleFollow(this)">Seguir</button>
+            </div>
+            <div class="suggestion-item">
+                <div class="suggestion-info">
+                    <div class="suggestion-avatar">MZ</div>
+                    <div><strong style="font-size:13px;">Maria Zungueira</strong><br><small style="color:var(--gray);">8.234 clientes</small></div>
+                </div>
+                <button class="follow-btn" onclick="toggleFollow(this)">Seguir</button>
+            </div>
+            <div class="suggestion-item">
+                <div class="suggestion-info">
+                    <div class="suggestion-avatar">PD</div>
+                    <div><strong style="font-size:13px;">Peixaria da Dina</strong><br><small style="color:var(--gray);">5.678 clientes</small></div>
+                </div>
+                <button class="follow-btn" onclick="toggleFollow(this)">Seguir</button>
+            </div>
+            <div class="suggestion-item">
+                <div class="suggestion-info">
+                    <div class="suggestion-avatar">AR</div>
+                    <div><strong style="font-size:13px;">Armazém Rosa</strong><br><small style="color:var(--gray);">3.421 clientes</small></div>
+                </div>
+                <button class="follow-btn" onclick="toggleFollow(this)">Seguir</button>
+            </div>
+        </div>
+
+        <div class="price-widget">
+            <div class="section-title">📊 Preços ao Vivo — Luanda</div>
+            <div class="price-row">
+                <span>🍅 Tomate (kg)</span>
+                <span><strong>450 Kz</strong> <span class="price-change-up">▲ +5%</span></span>
+            </div>
+            <div class="price-row">
+                <span>🐟 Peixe Seco (kg)</span>
+                <span><strong>1.200 Kz</strong> <span class="price-change-down">▼ -2%</span></span>
+            </div>
+            <div class="price-row">
+                <span>🧅 Cebola (kg)</span>
+                <span><strong>380 Kz</strong> <span class="price-change-up">▲ +3%</span></span>
+            </div>
+            <div class="price-row">
+                <span>🌽 Ginguba (kg)</span>
+                <span><strong>700 Kz</strong> <span class="price-change-down">▼ -1%</span></span>
+            </div>
+            <div class="price-row">
+                <span>🍚 Arroz (kg)</span>
+                <span><strong>1.100 Kz</strong> <span style="color:var(--gray);font-size:11px;">= estável</span></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== BOTTOM NAV (MOBILE) ===== -->
+<nav class="bottom-nav">
+    <div class="bottom-nav-items">
+        <button class="bottom-nav-item active" onclick="navigateTo('feed',this)">
+            <i class="fas fa-home"></i><span>Início</span>
+        </button>
+        <button class="bottom-nav-item" onclick="navigateTo('explorar',this)">
+            <i class="fas fa-compass"></i><span>Explorar</span>
+        </button>
+        <button class="bottom-nav-item" onclick="openPostModalFn()">
+            <i class="fas fa-plus-circle" style="font-size:26px;color:var(--primary);"></i><span>Vender</span>
+        </button>
+        <button class="bottom-nav-item" onclick="navigateTo('barraca',this)">
+            <i class="fas fa-store"></i><span>Barraca</span>
+        </button>
+        <button class="bottom-nav-item" onclick="navigateTo('fiscal',this)">
+            <i class="fas fa-shield-alt"></i><span>Fiscal</span>
+        </button>
+    </div>
+</nav>
+
+<!-- ===== MODAL AUTH ===== -->
+<div class="modal-overlay active" id="authModal">
+    <div class="modal-container">
+        <button class="modal-close" id="closeAuthModal"><i class="fas fa-times"></i></button>
+        <div class="modal-logo">
+            <div class="modal-logo-title">MWANGOLÉ</div>
+            <div class="modal-logo-sub">A sua barraca digital — De Angola para Angola</div>
+        </div>
+        <div class="modal-tabs">
+            <button class="modal-tab active" data-tab="login">Entrar</button>
+            <button class="modal-tab" data-tab="register">Criar Conta</button>
+        </div>
+
+        <!-- LOGIN -->
+        <div class="modal-panel active" id="loginPanel">
+            <h3 style="margin-bottom:6px;">Bem-vindo de volta!</h3>
+            <p class="modal-subtitle">Entre na sua barraca digital</p>
+            <div class="demo-hint">
+                <i class="fas fa-info-circle"></i> Demo: utilizador <strong>dona.rosa</strong> · senha <strong>barraca123</strong>
+            </div>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label>Utilizador / Email / NIF / BI</label>
+                    <input type="text" id="loginUser" placeholder="Ex: dona.rosa ou 702345678" required>
+                </div>
+                <div class="input-group">
+                    <label>Palavra-passe</label>
+                    <input type="password" id="loginPassword" placeholder="A sua palavra-passe" required>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox"> <span>Lembrar-me</span>
+                    </label>
+                    <a href="#" class="forgot-link">Esqueceu a palavra-passe?</a>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Entrar na Plataforma</button>
+            </form>
+        </div>
+
+        <!-- REGISTO -->
+        <div class="modal-panel" id="registerPanel">
+            <h3 style="margin-bottom:6px;">Junte-se ao MWANGOLÉ</h3>
+            <p class="modal-subtitle">A maior praça digital de Angola</p>
+
+            <div class="section-title" style="margin-bottom:10px;">Eu sou...</div>
+            <div class="user-type-selector">
+                <button type="button" class="user-type-btn selected" onclick="selectUserType(this,'vendedor')">
+                    <div class="utype-icon">🏪</div>
+                    <span class="utype-label">Vendedor</span>
+                    <span class="utype-desc">Quero vender produtos ou serviços</span>
+                </button>
+                <button type="button" class="user-type-btn" onclick="selectUserType(this,'comprador')">
+                    <div class="utype-icon">🛒</div>
+                    <span class="utype-label">Comprador</span>
+                    <span class="utype-desc">Quero comprar produtos e serviços</span>
+                </button>
+            </div>
+
+            <form id="registerForm">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Nome próprio</label>
+                        <input type="text" placeholder="Ex: Rosa" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Apelido</label>
+                        <input type="text" placeholder="Ex: Domingos" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Nº do BI (Bilhete de Identidade)</label>
+                    <input type="text" placeholder="Ex: 003456789LA041" id="regBI">
+                </div>
+                <div class="input-group">
+                    <label>Telefone (Multicaixa Express)</label>
+                    <input type="tel" placeholder="Ex: 923 456 789" required>
+                </div>
+                <div class="input-group">
+                    <label>Província</label>
+                    <select required>
+                        <option value="">Seleccionar...</option>
+                        <option>Luanda</option>
+                        <option>Benguela</option>
+                        <option>Huíla</option>
+                        <option>Uíge</option>
+                        <option>Cabinda</option>
+                        <option>Bié</option>
+                        <option>Malanje</option>
+                        <option>Lunda Norte</option>
+                        <option>Lunda Sul</option>
+                        <option>Moxico</option>
+                        <option>Cuando Cubango</option>
+                        <option>Cunene</option>
+                        <option>Namibe</option>
+                        <option>Zaire</option>
+                        <option>Cuanza Norte</option>
+                        <option>Cuanza Sul</option>
+                        <option>Huambo</option>
+                        <option>Bengo</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Categoria de negócio</label>
+                    <select id="regCategory">
+                        <option value="">Seleccionar categoria...</option>
+                        <option>Alimentos e bebidas</option>
+                        <option>Vestuário e calçado</option>
+                        <option>Electrónica e informática</option>
+                        <option>Serviços domésticos</option>
+                        <option>Saúde e beleza</option>
+                        <option>Automóveis e motas</option>
+                        <option>Arte e artesanato</option>
+                        <option>Material escolar</option>
+                        <option>Outro</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Palavra-passe</label>
+                    <input type="password" placeholder="Mínimo 6 caracteres" required>
+                </div>
+                <div style="background:rgba(0,200,83,0.07);border-radius:10px;padding:12px;margin-bottom:16px;font-size:12px;color:var(--gray);">
+                    <i class="fas fa-shield-alt" style="color:var(--success);"></i>
+                    Ao registar-se, o seu NIF é criado automaticamente pela AGT e a sua inscrição no INSS é processada. <strong style="color:var(--success);">É gratuito.</strong>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Criar minha Barraca Digital</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ===== MODAL CHAT / NEGOCIAÇÃO ===== -->
+<div class="modal-overlay" id="chatModal">
+    <div class="modal-container" style="max-width:420px;">
+        <button class="modal-close" onclick="closeModal('chatModal')"><i class="fas fa-times"></i></button>
+        <div class="chat-container">
+            <div class="chat-header">
+                <div class="chat-avatar" id="chatAvatar">DA</div>
+                <div>
+                    <strong id="chatUserName">Dona Ana</strong>
+                    <div style="font-size:12px;color:var(--success);"><i class="fas fa-circle" style="font-size:8px;"></i> Online agora</div>
+                </div>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="msg msg-received">
+                    Olá! Vi o seu anúncio no MWANGOLÉ. Tem tomate fresco disponível hoje?
+                    <div class="msg-time">14:32</div>
+                </div>
+                <div class="msg msg-sent">
+                    Tenho sim, colhido hoje cedo! Tenho 20 kg disponíveis.
+                    <div class="msg-time">14:33</div>
+                </div>
+                <div class="msg msg-received">
+                    Qual é o preço por kg? Vi que está a 500 Kz. Dá para fazer 450 Kz para 5 kg?
+                    <div class="msg-time">14:34</div>
+                </div>
+                <div class="msg msg-sent">
+                    Mãe, para 5 kg faço 460 Kz/kg. É o meu melhor preço! 😊
+                    <div class="msg-time">14:35</div>
+                </div>
+                <div class="msg msg-received">
+                    Combinado! Como faço a entrega?
+                    <div class="msg-time">14:36</div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Escreva aqui para negociar..." onkeypress="if(event.key==='Enter')sendChatMsg()">
+                <button class="chat-send-btn" onclick="sendChatMsg()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <div style="padding:12px 18px 16px;border-top:1px solid var(--light-gray);display:flex;gap:10px;">
+            <button class="btn-primary" style="flex:1;padding:10px;" onclick="openOrderModal(currentChatPost)">
+                <i class="fas fa-shopping-cart"></i> Encomendar Agora
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== MODAL ENCOMENDA ===== -->
+<div class="modal-overlay" id="orderModal">
+    <div class="modal-container" style="max-width:460px;">
+        <button class="modal-close" onclick="closeModal('orderModal')"><i class="fas fa-times"></i></button>
+        <div class="order-header">
+            <div class="order-product-img" id="orderProductImg" style="background-image:url('tomate.webp');"></div>
+            <div>
+                <div style="font-size:13px;color:var(--gray);margin-bottom:2px;">Encomenda em</div>
+                <strong id="orderSellerName" style="font-size:16px;">Dona Ana (Vendedora)</strong>
+                <div style="font-size:13px;color:var(--primary);font-weight:700;" id="orderProductPrice">500 Kz/kg</div>
+            </div>
+        </div>
+        <div class="order-body">
+            <div class="input-group">
+                <label>Quantidade</label>
+                <input type="number" id="orderQty" value="1" min="1" oninput="calcOrderTotal()">
+            </div>
+            <div class="section-title" style="margin-bottom:8px;">Modo de Entrega</div>
+            <div class="delivery-options">
+                <div class="delivery-opt selected" onclick="selectDelivery(this,'pickup',0)">
+                    <div class="delivery-opt-left">
+                        <div class="delivery-opt-icon">🏪</div>
+                        <div>
+                            <div class="delivery-opt-name">Levantamento</div>
+                            <div class="delivery-opt-desc">Vou buscar pessoalmente</div>
+                        </div>
+                    </div>
+                    <div class="delivery-opt-price">Grátis</div>
+                </div>
+                <div class="delivery-opt" onclick="selectDelivery(this,'auction',0)">
+                    <div class="delivery-opt-left">
+                        <div class="delivery-opt-icon">🏍️</div>
+                        <div>
+                            <div class="delivery-opt-name">Entrega por Motoqueiro</div>
+                            <div class="delivery-opt-desc">Leilão de preços — mais barato</div>
+                        </div>
+                    </div>
+                    <div class="delivery-opt-price" id="auctionPrice">Ver lances</div>
+                </div>
+            </div>
+
+            <!-- Leilão de motoqueiros -->
+            <div class="moto-auction" id="motoAuction" style="display:none;">
+                <div class="moto-auction-title"><i class="fas fa-gavel" style="color:var(--primary);"></i> Leilão de Entrega — 3 Motoqueiros Disponíveis</div>
+                <div class="moto-bid winner" onclick="selectMoto(this, 350)">
+                    <div class="moto-bid-left">
+                        <span>🏍️</span>
+                        <div>
+                            <strong>Zé Mota</strong>
+                            <div class="moto-rating">⭐ 4.9 • 1.2km • 12 min</div>
+                        </div>
+                    </div>
+                    <div class="moto-bid-price">350 Kz <span style="font-size:10px;color:var(--success);font-weight:700;">MELHOR</span></div>
+                </div>
+                <div class="moto-bid" onclick="selectMoto(this, 420)">
+                    <div class="moto-bid-left">
+                        <span>🏍️</span>
+                        <div>
+                            <strong>Carlos Rápido</strong>
+                            <div class="moto-rating">⭐ 4.7 • 1.8km • 18 min</div>
+                        </div>
+                    </div>
+                    <div class="moto-bid-price">420 Kz</div>
+                </div>
+                <div class="moto-bid" onclick="selectMoto(this, 500)">
+                    <div class="moto-bid-left">
+                        <span>🏍️</span>
+                        <div>
+                            <strong>Paulo Delivery</strong>
+                            <div class="moto-rating">⭐ 4.5 • 2.3km • 25 min</div>
+                        </div>
+                    </div>
+                    <div class="moto-bid-price">500 Kz</div>
+                </div>
+            </div>
+
+            <div class="order-summary">
+                <div class="order-row"><span>Subtotal</span><span id="orderSubtotal">500 Kz</span></div>
+                <div class="order-row"><span id="deliveryLabel">Entrega</span><span id="orderDelivery">Grátis</span></div>
+                <div class="order-row"><span>Comissão MWANGOLÉ (2%)</span><span id="orderComm">10 Kz</span></div>
+                <div class="order-row total"><span>TOTAL</span><span id="orderTotal">510 Kz</span></div>
+            </div>
+
+            <div class="section-title" style="margin:14px 0 8px;">Pagamento</div>
+            <div class="payment-methods">
+                <div class="pay-method selected" onclick="selectPayment(this)">
+                    <div>📱</div>Multicaixa Express
+                </div>
+                <div class="pay-method" onclick="selectPayment(this)">
+                    <div>💳</div>Cartão
+                </div>
+                <div class="pay-method" onclick="selectPayment(this)">
+                    <div>🏦</div>e-Kwanza
+                </div>
+            </div>
+
+            <button class="btn-primary btn-full" onclick="confirmOrder()" style="margin-top:16px;">
+                <i class="fas fa-lock"></i> Confirmar Encomenda com Segurança
+            </button>
+            <div style="text-align:center;font-size:11px;color:var(--gray);margin-top:8px;">
+                <i class="fas fa-shield-alt" style="color:var(--success);"></i>
+                Pagamento retido em segurança — libertado apenas após confirmação de entrega (Garantia MWANGOLÉ)
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== MODAL PUBLICAÇÃO ===== -->
+<div class="modal-overlay" id="postModal">
+    <div class="modal-container">
+        <button class="modal-close" onclick="closeModal('postModal')"><i class="fas fa-times"></i></button>
+        <div class="post-modal-body">
+            <h3>📢 Nova Publicação</h3>
+            <div class="input-group">
+                <label>Descrição do produto ou serviço</label>
+                <textarea placeholder="Ex: Tomate fresco colhido hoje, muito suculento! Ideal para molhos..." style="min-height:90px;"></textarea>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Preço</label>
+                    <input type="text" placeholder="Ex: 500 Kz/kg">
+                </div>
+                <div class="input-group">
+                    <label>Stock disponível</label>
+                    <input type="text" placeholder="Ex: 20 kg">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Categoria</label>
+                <select>
+                    <option value="">Seleccionar...</option>
+                    <option>Alimentos frescos</option>
+                    <option>Alimentos processados</option>
+                    <option>Vestuário</option>
+                    <option>Electrónica</option>
+                    <option>Serviços domésticos</option>
+                    <option>Automóveis</option>
+                    <option>Arte e artesanato</option>
+                    <option>Material escolar</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Localização</label>
+                <input type="text" placeholder="Ex: Mercado do Kikolo, Luanda">
+            </div>
+            <div style="background:rgba(255,107,0,0.06);border-radius:10px;padding:12px;margin-bottom:16px;font-size:12px;color:var(--gray);">
+                <i class="fas fa-file-invoice" style="color:var(--primary);"></i>
+                Esta publicação gera automaticamente uma factura digital. IRT e INSS são retidos na fonte em cada venda.
+            </div>
+            <button class="btn-primary btn-full" onclick="publishPost()">
+                <i class="fas fa-store"></i> Publicar na Minha Barraca Digital
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== MODAL NOTIFICAÇÕES ===== -->
+<div class="modal-overlay" id="notifModal">
+    <div class="modal-container" style="max-width:400px;">
+        <button class="modal-close" onclick="closeModal('notifModal')"><i class="fas fa-times"></i></button>
+        <div style="padding:22px;">
+            <h3 style="margin-bottom:16px;">🔔 Notificações</h3>
+            <div id="notifList"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== MODAL DEFINIÇÕES ===== -->
+<div class="modal-overlay" id="defModal">
+    <div class="modal-container">
+        <button class="modal-close" onclick="closeModal('defModal')"><i class="fas fa-times"></i></button>
+        <div class="settings-section">
+            <h3>⚙️ Definições</h3>
+            <div class="settings-item">
+                <div class="settings-item-left">
+                    <i class="fas fa-bell"></i>
+                    <div>
+                        <div class="settings-item-name">Notificações de vendas</div>
+                        <div class="settings-item-desc">Alerta quando receber uma encomenda</div>
+                    </div>
+                </div>
+                <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+            </div>
+            <div class="settings-item">
+                <div class="settings-item-left">
+                    <i class="fas fa-volume-up"></i>
+                    <div>
+                        <div class="settings-item-name">Notificações por voz</div>
+                        <div class="settings-item-desc">"Dona Rosa, tem um cliente para o seu peixe!"</div>
+                    </div>
+                </div>
+                <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+            </div>
+            <div class="settings-item">
+                <div class="settings-item-left">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <div class="settings-item-name">Localização visível no mapa</div>
+                        <div class="settings-item-desc">Clientes podem encontrar a sua barraca</div>
+                    </div>
+                </div>
+                <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+            </div>
+            <div class="settings-item">
+                <div class="settings-item-left">
+                    <i class="fas fa-chart-line"></i>
+                    <div>
+                        <div class="settings-item-name">Partilhar dados com AGT/INE</div>
+                        <div class="settings-item-desc">Contribui para o índice de preços nacional</div>
+                    </div>
+                </div>
+                <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+            </div>
+            <div class="settings-item">
+                <div class="settings-item-left">
+                    <i class="fas fa-moon"></i>
+                    <div>
+                        <div class="settings-item-name">Modo nocturno</div>
+                        <div class="settings-item-desc">Interface escura para poupar bateria</div>
+                    </div>
+                </div>
+                <button class="toggle" onclick="this.classList.toggle('on')"></button>
+            </div>
+            <div class="settings-item">
+                <div class="settings-item-left">
+                    <i class="fas fa-language"></i>
+                    <div>
+                        <div class="settings-item-name">Idioma da interface</div>
+                        <div class="settings-item-desc">Português · Kimbundu · Umbundu</div>
+                    </div>
+                </div>
+                <select style="padding:6px 10px;border:1px solid var(--light-gray);border-radius:8px;font-family:inherit;font-size:13px;">
+                    <option>Português</option>
+                    <option>Kimbundu</option>
+                    <option>Umbundu</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ============================================================
+// DADOS
+// ============================================================
+const posts = [
+    { id:1, user:"Dona Ana (Vendedora)", avatar:"DA", location:"Mercado do Kikolo, Luanda", formalized:true, image:"tomate.webp", product:"Bens alimentares", price:"400-500 Kz/kg", likes:12345, comments:234, time:"Há 2 horas", description:"Tomate, cenoura e cebola colhidos do campo. Produtos frescos direto da horta!" },
+    { id:2, user:"Vendas de Viaturas", avatar:"VV", location:"Viana, Luanda", formalized:false, image:"carro.webp", product:"Venda de automóveis", price:"8.000.000 Kz", likes:3456, comments:123, time:"Há 5 horas", description:"Venda de viaturas seladas, limpo. Documentação em ordem. Aceita negociação." },
+    { id:3, user:"Canalização na Hora", avatar:"CH", location:"Benguela, Lobito", formalized:true, image:"canalizador.webp", product:"Prestação de serviços", price:"Preço varia conforme serviço", likes:5678, comments:234, time:"Há 1 dia", description:"Presto serviços de canalização para os meus clientes. Resolução rápida e eficiente." },
+    { id:4, user:"Iracelma dos Molhos", avatar:"IM", location:"Mercado do 30, Benguela", formalized:true, image:"Comida 1.webp", product:"Alimentação", price:"1.500 Kz o prato", likes:8901, comments:456, time:"Há 3 horas", description:"Vendo comida caseira para os meus clientes. Sabor caseiro com muito amor." },
+    { id:5, user:"Mamã Minga", avatar:"MM", location:"Viana, Luanda", formalized:false, image:"comida.webp", product:"Venda de comida", price:"200 Kz", likes:23456, comments:789, time:"Há 4 horas", description:"Venda de comida nas ruas de Luanda. Preço acessível para todos." },
+    { id:6, user:"Cantinho do Saber", avatar:"CS", location:"Lubango, Huíla", formalized:true, image:"escolar material.webp", product:"Venda de materiais escolares", price:"Preço flexível", likes:4567, comments:123, time:"Há 6 horas", description:"Vendo todo tipo de material académico: cadernos, canetas, mochilas e livros." },
+    { id:7, user:"Cyber do Namibe", avatar:"CN", location:"Moçâmedes, Namibe", formalized:true, image:"material informatico.webp", product:"Venda de materiais informáticos", price:"Preço flexível", likes:6789, comments:234, time:"Há 8 horas", description:"Vendo todo tipo de material informático: computadores, acessórios, periféricos." },
+    { id:8, user:"Kupapata", avatar:"KP", location:"Sumbe, Cuanza Sul", formalized:false, image:"motorizada.webp", product:"Venda de motorizadas", price:"500.000 Kz", likes:3456, comments:89, time:"Há 1 dia", description:"Vendo todo tipo de motorizadas. Zero km e seminovas. Financiamento disponível." },
+    { id:9, user:"Artes do Pedro", avatar:"AP", location:"Gamek, Luanda", formalized:true, image:"pintor de quadros.webp", product:"Venda de quadros", price:"Preço flexível", likes:12345, comments:567, time:"Há 2 dias", description:"Faço pinturas de qualquer tipo de arte. Quadros personalizados sob encomenda." },
+    { id:10, user:"Cantinho do Fardo", avatar:"CF", location:"Benguela, Benguela", formalized:true, image:"roupa.webp", product:"Venda de roupas do fardo", price:"Preço flexível", likes:23456, comments:890, time:"Há 5 horas", description:"Vendo todo tipo de fardo: casacos, calças, vestidos, roupas infantis e muito mais." },
+    { id:11, user:"Reparações do Zito", avatar:"RZ", location:"Lubango, Huíla", formalized:true, image:"telefone.webp", product:"Arranjo todo tipo de telefone estragado", price:"Preço flexível", likes:7890, comments:345, time:"Há 3 horas", description:"Aqui todo telefone tem solução. Arranjo todo tipo de telemóvel estragado. Rapidamente." }
+];
+
+const likedPosts = new Set();
+let currentChatPost = null;
+let selectedDeliveryPrice = 0;
+let selectedMotoPrice = 350;
+
+const notifications = [
+    { icon:'❤️', text:'Dona Maria curtiu o seu tomate fresco', time:'Há 5 min' },
+    { icon:'💬', text:'Manuel António enviou uma mensagem', time:'Há 12 min' },
+    { icon:'🛒', text:'Nova encomenda: 5 kg de tomate — 2.300 Kz', time:'Há 23 min' },
+    { icon:'🏍️', text:'Encomenda entregue com sucesso por Zé Mota', time:'Há 1h' },
+    { icon:'✅', text:'AGT: IRT de Abril processado — 9.000 Kz', time:'Há 2h' },
+    { icon:'🏦', text:'INSS: contribuição de Abril confirmada', time:'Há 2h' },
+    { icon:'⭐', text:'Fernando Lopes deu-lhe 5 estrelas!', time:'Há 3h' },
+];
+
+// ============================================================
+// RENDER FEED
+// ============================================================
+function renderFeed() {
+    const container = document.getElementById('feedContainer');
+    if (!container) return;
+    container.innerHTML = posts.map(post => `
+        <div class="post-card" id="post-${post.id}">
+            <div class="post-header">
+                <div class="post-user">
+                    <div class="post-avatar">${post.avatar}</div>
+                    <div class="post-info">
+                        <h4>${post.user} ${post.formalized ? '<span class="formalized-badge">✓ Formalizada</span>' : ''}</h4>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> ${post.location} · ${post.time}</div>
+                    </div>
+                </div>
+                <div class="post-menu"><i class="fas fa-ellipsis-h"></i></div>
+            </div>
+            <div class="post-image" style="background-image:url('${post.image}')">
+                <div class="post-category-tag">${post.product}</div>
+                <div class="post-price">${post.price}</div>
+            </div>
+            <div class="post-description">${post.description}</div>
+            <div class="post-actions">
+                <div class="post-action ${likedPosts.has(post.id)?'liked':''}" id="like-${post.id}" onclick="likePost(${post.id})">
+                    <i class="${likedPosts.has(post.id)?'fas':'far'} fa-heart"></i> <span id="likes-${post.id}">${post.likes.toLocaleString()}</span>
+                </div>
+                <div class="post-action" onclick="openChat('${post.user}','${post.avatar}',${post.id})">
+                    <i class="far fa-comment"></i> <span>Negociar</span>
+                </div>
+                <div class="post-action buy-btn" onclick="openOrderModal(${post.id})">
+                    <i class="fas fa-shopping-cart"></i> <span>Comprar</span>
+                </div>
+            </div>
+            <div class="post-stats">
+                <span id="stat-likes-${post.id}"><strong>${post.likes.toLocaleString()}</strong> curtidas</span> · <strong>${post.comments}</strong> comentários
+            </div>
+            <div class="post-comments">
+                <div class="post-avatar" style="width:32px;height:32px;font-size:11px;">DR</div>
+                <input type="text" class="comment-input" placeholder="Comentar ou fazer pergunta..." onkeypress="if(event.key==='Enter')postComment(this)">
+                <button class="comment-send-btn" onclick="postComment(this.previousElementSibling)"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ============================================================
+// INTERACÇÕES FEED
+// ============================================================
+function likePost(id) {
+    const post = posts.find(p => p.id === id);
+    if (!post) return;
+    if (likedPosts.has(id)) {
+        likedPosts.delete(id);
+        post.likes--;
+    } else {
+        likedPosts.add(id);
+        post.likes++;
+        showNotification('❤️', 'Curtiu esta publicação!');
+    }
+    const btn = document.getElementById('like-' + id);
+    if (btn) {
+        btn.classList.toggle('liked', likedPosts.has(id));
+        btn.querySelector('i').className = (likedPosts.has(id) ? 'fas' : 'far') + ' fa-heart';
+        const sp = document.getElementById('likes-' + id);
+        if (sp) sp.textContent = post.likes.toLocaleString();
+        const st = document.getElementById('stat-likes-' + id);
+        if (st) st.innerHTML = '<strong>' + post.likes.toLocaleString() + '</strong> curtidas';
+    }
+}
+
+function postComment(input) {
+    if (!input.value.trim()) return;
+    showNotification('💬', 'Comentário publicado!');
+    input.value = '';
+}
+
+function openChat(userName, avatar, postId) {
+    currentChatPost = postId;
+    document.getElementById('chatUserName').textContent = userName;
+    document.getElementById('chatAvatar').textContent = avatar;
+    document.getElementById('chatModal').classList.add('active');
+}
+
+function sendChatMsg() {
+    const input = document.getElementById('chatInput');
+    const msg = input.value.trim();
+    if (!msg) return;
+    const container = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.className = 'msg msg-sent';
+    const now = new Date();
+    div.innerHTML = msg + '<div class="msg-time">' + now.getHours() + ':' + String(now.getMinutes()).padStart(2,'0') + '</div>';
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+    input.value = '';
+    setTimeout(() => {
+        const replies = [
+            'Sim, tenho disponível! Quando precisa?',
+            'Pode passar pela minha barraca hoje à tarde.',
+            'Faço entrega por motoqueiro por 350 Kz.',
+            'Para essa quantidade faço um desconto especial!',
+            'Obrigada pelo interesse! Posso separar para si.'
+        ];
+        const r = document.createElement('div');
+        r.className = 'msg msg-received';
+        r.innerHTML = replies[Math.floor(Math.random()*replies.length)] + '<div class="msg-time">' + now.getHours() + ':' + String(now.getMinutes()+1).padStart(2,'0') + '</div>';
+        container.appendChild(r);
+        container.scrollTop = container.scrollHeight;
+    }, 1200);
+}
+
+// ============================================================
+// MODAL ENCOMENDA
+// ============================================================
+function openOrderModal(postId) {
+    const post = posts.find(p => p.id === postId);
+    if (!post) return;
+    currentChatPost = postId;
+    document.getElementById('orderSellerName').textContent = post.user;
+    document.getElementById('orderProductPrice').textContent = post.price;
+    document.getElementById('orderProductImg').style.backgroundImage = "url('" + post.image + "')";
+    document.getElementById('orderQty').value = 1;
+    document.getElementById('motoAuction').style.display = 'none';
+    selectedDeliveryPrice = 0;
+    selectedMotoPrice = 350;
+    calcOrderTotal();
+    closeModal('chatModal');
+    document.getElementById('orderModal').classList.add('active');
+}
+
+function selectDelivery(el, type, price) {
+    document.querySelectorAll('.delivery-opt').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    const auction = document.getElementById('motoAuction');
+    if (type === 'auction') {
+        auction.style.display = 'block';
+        selectedDeliveryPrice = selectedMotoPrice;
+    } else {
+        auction.style.display = 'none';
+        selectedDeliveryPrice = 0;
+    }
+    calcOrderTotal();
+}
+
+function selectMoto(el, price) {
+    document.querySelectorAll('.moto-bid').forEach(b => b.classList.remove('winner'));
+    el.classList.add('winner');
+    selectedMotoPrice = price;
+    selectedDeliveryPrice = price;
+    document.getElementById('auctionPrice').textContent = price + ' Kz';
+    calcOrderTotal();
+}
+
+function calcOrderTotal() {
+    const qty = parseInt(document.getElementById('orderQty').value) || 1;
+    const sub = qty * 500;
+    const comm = Math.round(sub * 0.02);
+    const total = sub + selectedDeliveryPrice + comm;
+    document.getElementById('orderSubtotal').textContent = sub.toLocaleString() + ' Kz';
+    document.getElementById('orderDelivery').textContent = selectedDeliveryPrice === 0 ? 'Grátis' : selectedDeliveryPrice + ' Kz';
+    document.getElementById('orderComm').textContent = comm.toLocaleString() + ' Kz';
+    document.getElementById('orderTotal').textContent = total.toLocaleString() + ' Kz';
+}
+
+function selectPayment(el) {
+    document.querySelectorAll('.pay-method').forEach(p => p.classList.remove('selected'));
+    el.classList.add('selected');
+}
+
+function confirmOrder() {
+    closeModal('orderModal');
+    showNotification('🔒', 'Encomenda confirmada! Pagamento retido em segurança pela Garantia MWANGOLÉ.');
+    setTimeout(() => showNotification('🏍️', 'Zé Mota aceitou a sua entrega! Chegada em ~12 minutos.'), 2500);
+}
+
+// ============================================================
+// MINHA BARRACA — PRODUTOS
+// ============================================================
+const myProductsList = [
+    { name:"Tomate Fresco", price:"500 Kz/kg", image:"tomate.webp" },
+    { name:"Cenoura", price:"400 Kz/kg", image:"tomate.webp" },
+    { name:"Cebola", price:"380 Kz/kg", image:"tomate.webp" },
+    { name:"Peixe Seco", price:"1.200 Kz/kg", image:"Comida 1.webp" },
+    { name:"Comida Caseira", price:"1.500 Kz/prato", image:"comida.webp" },
+    { name:"Ginguba", price:"700 Kz/kg", image:"tomate.webp" }
+];
+
+function renderMyProducts() {
+    const grid = document.getElementById('myProductsGrid');
+    if (!grid) return;
+    grid.innerHTML = myProductsList.map(p => `
+        <div class="product-item" onclick="showNotification('🛒','${p.name} — ${p.price}')">
+            <div class="product-image" style="background-image:url('${p.image}');"></div>
+            <div class="product-info">
+                <div class="product-name">${p.name}</div>
+                <div class="product-price">${p.price}</div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ============================================================
+// ESTATÍSTICAS — TOP PRODUTOS
+// ============================================================
+function renderTopProducts() {
+    const grid = document.getElementById('topProductsGrid');
+    if (!grid) return;
+    const items = [
+        { name:'🍅 Tomate', sales:1234 },
+        { name:'🐟 Peixe Seco', sales:890 },
+        { name:'🧅 Cebola', sales:756 },
+        { name:'🌽 Ginguba', sales:678 },
+        { name:'🍚 Arroz', sales:540 }
+    ];
+    grid.innerHTML = items.map((item, i) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--light-gray);border-radius:10px;margin-bottom:8px;">
+            <span style="font-size:13px;font-weight:500;">${i+1}. ${item.name}</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <div style="width:80px;height:6px;background:#e0e0e0;border-radius:3px;overflow:hidden;">
+                    <div style="width:${(item.sales/1234*100).toFixed(0)}%;height:100%;background:var(--primary);border-radius:3px;"></div>
+                </div>
+                <strong style="color:var(--primary);font-size:13px;">${item.sales.toLocaleString()}</strong>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ============================================================
+// CLIENTES
+// ============================================================
+function renderClients() {
+    const list = document.getElementById('clientsList');
+    if (!list) return;
+    const clients = [
+        { initials:'MA', name:'Manuel António', since:'Janeiro 2025', purchases:23, star:true },
+        { initials:'FL', name:'Fernanda Lopes', since:'Fevereiro 2025', purchases:18, star:true },
+        { initials:'JK', name:'João Kapapata', since:'Março 2025', purchases:12, star:true },
+        { initials:'MD', name:'Maria Domingos', since:'Abril 2025', purchases:9, star:false },
+        { initials:'PS', name:'Pedro Santos', since:'Abril 2025', purchases:7, star:false },
+        { initials:'LN', name:'Luísa Neto', since:'Maio 2025', purchases:5, star:false },
+    ];
+    list.innerHTML = clients.map(c => `
+        <div class="client-item">
+            <div class="client-avatar">${c.initials}</div>
+            <div style="flex:1;">
+                <strong style="font-size:14px;">${c.name}</strong><br>
+                <small style="color:var(--gray);">Cliente desde ${c.since} · ${c.purchases} compras</small>
+            </div>
+            ${c.star ? '<i class="fas fa-star" style="color:var(--secondary);font-size:16px;"></i>' : ''}
+        </div>
+    `).join('');
+}
+
+// ============================================================
+// EXPLORAR
+// ============================================================
+function renderExplorar() {
+    const grid = document.getElementById('exploreCatsGrid');
+    if (!grid) return;
+    const cats = [
+        { icon:'🍅', name:'Alimentos', count:'1.234 barracas' },
+        { icon:'👗', name:'Vestuário', count:'876 barracas' },
+        { icon:'🔧', name:'Serviços', count:'654 barracas' },
+        { icon:'📱', name:'Electrónica', count:'432 barracas' },
+        { icon:'🚗', name:'Automóveis', count:'321 barracas' },
+        { icon:'🎨', name:'Arte', count:'210 barracas' },
+        { icon:'📚', name:'Escolar', count:'198 barracas' },
+        { icon:'💄', name:'Beleza', count:'345 barracas' },
+        { icon:'🏠', name:'Casa', count:'287 barracas' },
+    ];
+    grid.innerHTML = cats.map(c => `
+        <div class="explore-cat" onclick="showNotification('🔍','A explorar: ${c.name} — ${c.count}')">
+            <div class="explore-cat-icon">${c.icon}</div>
+            <div class="explore-cat-name">${c.name}</div>
+            <div class="explore-cat-count">${c.count}</div>
+        </div>
+    `).join('');
+
+    const priceTable = document.getElementById('livePricesTable');
+    if (priceTable) {
+        const prices = [
+            { p:'🍅 Tomate', unit:'kg', price:'450 Kz', change:'+5%', up:true },
+            { p:'🐟 Peixe Seco', unit:'kg', price:'1.200 Kz', change:'-2%', up:false },
+            { p:'🧅 Cebola', unit:'kg', price:'380 Kz', change:'+3%', up:true },
+            { p:'🌽 Ginguba', unit:'kg', price:'700 Kz', change:'-1%', up:false },
+            { p:'🍚 Arroz', unit:'kg', price:'1.100 Kz', change:'=', up:null },
+            { p:'🫙 Óleo (5L)', unit:'garrafa', price:'3.200 Kz', change:'+2%', up:true },
+            { p:'🍌 Banana', unit:'cacho', price:'800 Kz', change:'-3%', up:false },
+        ];
+        priceTable.innerHTML = prices.map(r => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--light-gray);font-size:13px;">
+                <span>${r.p} <span style="color:var(--gray);font-size:11px;">(${r.unit})</span></span>
+                <span>
+                    <strong>${r.price}</strong>
+                    <span style="margin-left:6px;font-size:11px;font-weight:700;color:${r.up===null?'var(--gray)':r.up?'var(--success)':'var(--danger)'};">
+                        ${r.up===null?'':''}${r.change}
+                    </span>
+                </span>
+            </div>
+        `).join('');
+    }
+
+    const markets = document.getElementById('nearbyMarkets');
+    if (markets) {
+        const mks = [
+            { name:'Mercado do Kikolo', vendors:1234, dist:'0.8 km' },
+            { name:'Mercado do 30', vendors:987, dist:'2.1 km' },
+            { name:'Mercado Catinton', vendors:654, dist:'3.4 km' },
+            { name:'Mercado Kwanzas', vendors:432, dist:'5.2 km' },
+        ];
+        markets.innerHTML = mks.map(m => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--light-gray);border-radius:10px;margin-bottom:8px;cursor:pointer;" onclick="showNotification('📍','${m.name} — ${m.vendors} vendedores · ${m.dist} de si')">
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <i class="fas fa-map-marker-alt" style="color:var(--primary);font-size:16px;"></i>
+                    <div>
+                        <strong style="font-size:13px;">${m.name}</strong><br>
+                        <small style="color:var(--gray);">${m.vendors} vendedores activos</small>
+                    </div>
+                </div>
+                <span style="font-size:12px;color:var(--primary);font-weight:600;">${m.dist}</span>
+            </div>
+        `).join('');
+    }
+}
+
+// ============================================================
+// PAINEL FISCAL — HISTÓRICO
+// ============================================================
+function renderFiscalHistory() {
+    const hist = document.getElementById('fiscalHistory');
+    if (!hist) return;
+    const months = [
+        { month:'Maio 2026', vend:'450.000 Kz', irt:'9.000 Kz', inss:'13.500 Kz', status:'Em curso' },
+        { month:'Abril 2026', vend:'420.000 Kz', irt:'8.400 Kz', inss:'12.600 Kz', status:'Pago' },
+        { month:'Março 2026', vend:'390.000 Kz', irt:'7.800 Kz', inss:'11.700 Kz', status:'Pago' },
+        { month:'Fevereiro 2026', vend:'360.000 Kz', irt:'7.200 Kz', inss:'10.800 Kz', status:'Pago' },
+    ];
+    hist.innerHTML = months.map(m => `
+        <div style="padding:12px;background:var(--light-gray);border-radius:10px;margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:13px;">${m.month}</strong>
+                <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:${m.status==='Pago'?'rgba(0,200,83,0.15)':'rgba(255,107,0,0.1)'};color:${m.status==='Pago'?'var(--success)':'var(--primary)'};">${m.status}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+                <div style="text-align:center;">
+                    <div style="font-size:11px;color:var(--gray);">Faturação</div>
+                    <div style="font-size:13px;font-weight:700;color:var(--dark);">${m.vend}</div>
+                </div>
+                <div style="text-align:center;">
+                    <div style="font-size:11px;color:var(--gray);">IRT (AGT)</div>
+                    <div style="font-size:13px;font-weight:700;color:var(--primary);">${m.irt}</div>
+                </div>
+                <div style="text-align:center;">
+                    <div style="font-size:11px;color:var(--gray);">INSS</div>
+                    <div style="font-size:13px;font-weight:700;color:#0064FF;">${m.inss}</div>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ============================================================
+// NOTIFICAÇÕES
+// ============================================================
+function renderNotifications() {
+    const list = document.getElementById('notifList');
+    if (!list) return;
+    list.innerHTML = notifications.map(n => `
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--light-gray);">
+            <span style="font-size:22px;">${n.icon}</span>
+            <div style="flex:1;">
+                <div style="font-size:13px;color:var(--dark);">${n.text}</div>
+                <div style="font-size:11px;color:var(--gray);margin-top:3px;">${n.time}</div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ============================================================
+// NAVEGAÇÃO
+// ============================================================
+const sections = {
+    feed: 'feedSection',
+    barraca: 'barracaSection',
+    stats: 'statsSection',
+    clientes: 'clientesSection',
+    explorar: 'explorarSection',
+    fiscal: 'fiscalSection'
+};
+
+function navigateTo(sectionKey, activeBtn) {
+    Object.values(sections).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+    });
+    const feedEl = document.getElementById('feedSection');
+    if (feedEl) feedEl.classList.remove('hide');
+
+    if (sectionKey === 'feed') {
+        if (feedEl) feedEl.style.display = 'block';
+    } else {
+        if (feedEl) feedEl.style.display = 'none';
+        const target = document.getElementById(sections[sectionKey]);
+        if (target) target.classList.add('active');
+    }
+
+    document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+    const menuMap = { feed:'menuInicio', barraca:'menuBarraca', stats:'menuStats', clientes:'menuClientes', explorar:'menuExplorar', fiscal:'menuFiscal' };
+    const menuEl = document.getElementById(menuMap[sectionKey]);
+    if (menuEl) menuEl.classList.add('active');
+
+    document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
+    if (activeBtn) activeBtn.classList.add('active');
+
+    if (sectionKey === 'barraca') renderMyProducts();
+    if (sectionKey === 'stats') { renderTopProducts(); }
+    if (sectionKey === 'clientes') renderClients();
+    if (sectionKey === 'explorar') renderExplorar();
+    if (sectionKey === 'fiscal') renderFiscalHistory();
+}
+
+document.querySelectorAll('.menu-item[data-section]').forEach(btn => {
+    btn.addEventListener('click', () => navigateTo(btn.getAttribute('data-section'), null));
+});
+
+// ============================================================
+// MODAIS
+// ============================================================
+function closeModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('active');
+}
+
+function openPostModalFn() {
+    document.getElementById('postModal').classList.add('active');
+}
+
+function publishPost() {
+    closeModal('postModal');
+    showNotification('✅', 'Publicação criada! A sua barraca digital está visível para toda Angola.');
+}
+
+// Auth modal
+document.querySelectorAll('.modal-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-tab');
+        document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.modal-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(target + 'Panel').classList.add('active');
+    });
+});
+
+document.getElementById('closeAuthModal').addEventListener('click', () => closeModal('authModal'));
+
+document.getElementById('authModal').addEventListener('click', e => {
+    if (e.target === document.getElementById('authModal')) closeModal('authModal');
+});
+
+document.getElementById('loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const user = document.getElementById('loginUser').value;
+    const pass = document.getElementById('loginPassword').value;
+    closeModal('authModal');
+    showNotification('✅', 'Bem-vinda ao MWANGOLÉ, Dona Rosa! A sua barraca digital está activa.');
+});
+
+document.getElementById('registerForm').addEventListener('submit', e => {
+    e.preventDefault();
+    closeModal('authModal');
+    showNotification('🎉', 'Conta criada! NIF e INSS processados automaticamente pela AGT. Bem-vinda!');
+});
+
+document.getElementById('openPostModal').addEventListener('click', openPostModalFn);
+
+document.getElementById('navNotifBtn').addEventListener('click', () => {
+    renderNotifications();
+    document.getElementById('notifModal').classList.add('active');
+});
+
+document.getElementById('navChatBtn').addEventListener('click', () => {
+    document.getElementById('chatModal').classList.add('active');
+});
+
+document.getElementById('navFiscalBtn').addEventListener('click', () => {
+    navigateTo('fiscal', null);
+});
+
+document.getElementById('profileBtn').addEventListener('click', () => {
+    navigateTo('barraca', null);
+});
+
+document.getElementById('menuDefinicoes').addEventListener('click', () => {
+    document.getElementById('defModal').classList.add('active');
+});
+
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', e => {
+        if (e.target === overlay) overlay.classList.remove('active');
+    });
+});
+
+// ============================================================
+// SEGUIR VENDEDOR
+// ============================================================
+function toggleFollow(btn) {
+    const isFollowing = btn.classList.contains('following');
+    btn.classList.toggle('following');
+    btn.textContent = isFollowing ? 'Seguir' : 'A seguir';
+    if (!isFollowing) showNotification('👍', 'Está agora a seguir este vendedor!');
+}
+
+// ============================================================
+// REGISTO — TIPO DE UTILIZADOR
+// ============================================================
+function selectUserType(btn, type) {
+    document.querySelectorAll('.user-type-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+}
+
+// ============================================================
+// NOTIFICAÇÃO TOAST
+// ============================================================
+function showNotification(icon, message) {
+    const existing = document.querySelectorAll('.notification-toast');
+    existing.forEach(t => t.remove());
+    const toast = document.createElement('div');
+    toast.className = 'notification-toast';
+    toast.innerHTML = '<span class="toast-icon">' + icon + '</span> ' + message;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+        toast.style.animation = 'slideOutRight 0.35s ease forwards';
+        setTimeout(() => toast.remove(), 350);
+    }, 3200);
+}
+
+// ============================================================
+// SEARCH
+// ============================================================
+document.getElementById('globalSearch').addEventListener('input', function() {
+    const q = this.value.toLowerCase().trim();
+    if (!q) { renderFeed(); return; }
+    const filtered = posts.filter(p =>
+        p.user.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
+        p.product.toLowerCase().includes(q) ||
+        p.location.toLowerCase().includes(q)
+    );
+    const container = document.getElementById('feedContainer');
+    if (!container) return;
+    if (filtered.length === 0) {
+        container.innerHTML = '<div style="text-align:center;padding:40px;color:var(--gray);">Nenhum resultado para "' + q + '"</div>';
+        return;
+    }
+    const tmp = posts.filter(p => filtered.includes(p));
+    const original = [...posts];
+    posts.length = 0;
+    tmp.forEach(p => posts.push(p));
+    renderFeed();
+    posts.length = 0;
+    original.forEach(p => posts.push(p));
+});
+
+// ============================================================
+// MOBILE MENU
+// ============================================================
+document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+    const sl = document.querySelector('.sidebar-left');
+    const sr = document.querySelector('.sidebar-right');
+    if (!sl || !sr) return;
+    const open = sl.style.display === 'block';
+    sl.style.cssText = open ? '' : 'display:block;position:fixed;left:0;top:70px;width:250px;background:white;z-index:999;box-shadow:var(--shadow);border-radius:0 var(--radius-sm) var(--radius-sm) 0;';
+    sr.style.cssText = '';
+});
+
+// ============================================================
+// INICIALIZAR
+// ============================================================
+renderFeed();
+</script>
+</body>
+</html>
